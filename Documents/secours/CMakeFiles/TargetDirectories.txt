@@ -1,0 +1,3 @@
+/Users/cheriet/Documents/secours/CMakeFiles/chatbot.dir
+/Users/cheriet/Documents/secours/CMakeFiles/edit_cache.dir
+/Users/cheriet/Documents/secours/CMakeFiles/rebuild_cache.dir
