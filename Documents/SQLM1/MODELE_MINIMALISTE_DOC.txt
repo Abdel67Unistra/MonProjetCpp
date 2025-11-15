@@ -1,0 +1,175 @@
+================================================================================
+MODÉLISATION MINIMALISTE - Système SAPHIR
+TD n°7 - Base de données de recrutement
+================================================================================
+
+📊 STRUCTURE SIMPLIFIÉE : 11 TABLES
+================================================================================
+
+✅ 6 TABLES PRINCIPALES
+   1. Service          : Services de l'entreprise
+   2. Competence       : Compétences (ex: Python, Anglais, BAC+2)
+   3. Poste            : Postes à pourvoir (avec salaires et statut)
+   4. Candidat         : Informations candidats
+   5. Recruteur        : Employés qui recrutent
+   6. Candidature      : Lien candidat-poste avec suivi
+
+✅ 5 TABLES DE LIAISON
+   7. PosteCompetence      : Compétences requises (avec priorité)
+   8. CandidatCompetence   : Compétences du candidat (avec validation)
+   9. RecruteurCompetence  : Compétences que le recruteur peut juger
+   10. Entretien           : Entretiens (date, avis, justificatif)
+   11. EntretienRecruteur  : Recruteurs présents à l'entretien
+
+================================================================================
+🎯 SIMPLIFICATIONS PAR RAPPORT AU MODÈLE COMPLET
+================================================================================
+
+❌ SUPPRIMÉ :
+   • Table TypePoste (grille salariale) → Salaires directement dans Poste
+   • Table Offre → Non essentiel pour le suivi de base
+   • Distinction Employe/Recruteur → Un seul type : Recruteur
+
+✅ CONSERVÉ (essentiel) :
+   • Gestion multi-étapes des candidatures
+   • Compétences avec priorités et niveaux
+   • Entretiens avec plusieurs recruteurs
+   • Validation des compétences
+   • Statuts et classements
+
+================================================================================
+📋 TABLE POSTE (centralisée)
+================================================================================
+
+Colonnes :
+  • numero              : Identifiant unique (ex: "P001")
+  • intitule, descriptif: Description du poste
+  • date_publication    : Date de publication
+  • salaire_min/max     : Fourchette salariale
+  • salaire_propose     : Salaire proposé au candidat
+  • est_ouvert          : 1=ouvert, 0=fermé
+  • est_pourvu          : 1=pourvu, 0=non pourvu
+  • etape_en_cours      : Numéro étape actuelle (1, 2, 3...)
+  • service_id          : Service demandeur
+
+================================================================================
+📋 TABLE CANDIDATURE (cœur du système)
+================================================================================
+
+Colonnes :
+  • candidat_id         : Référence au candidat
+  • poste_id            : Référence au poste
+  • date_candidature    : Date de candidature
+  • etape_atteinte      : Dernière étape atteinte
+  • statut              : "recruter", "ne pas recruter", "liste d'attente",
+                          "poursuivre", "re-convoquer"
+  • classement          : Rang si recruté
+  • est_clos            : Candidature terminée ou non
+
+================================================================================
+📋 TABLE ENTRETIEN
+================================================================================
+
+Colonnes :
+  • candidature_id      : Référence à la candidature
+  • etape               : Numéro de l'étape (1, 2, 3...)
+  • date_heure          : Date et heure RDV
+  • duree_minutes       : Durée (45-90 min)
+  • avis                : Avis unique émis (consensus)
+  • justificatif        : Texte libre expliquant l'avis
+
+================================================================================
+🔗 RELATIONS PRINCIPALES
+================================================================================
+
+Poste           → Service (N-1)
+Candidature     → Candidat + Poste (N-1)
+Entretien       → Candidature (N-1)
+
+Relations N-N :
+Poste           ↔ Competence (via PosteCompetence avec priorité)
+Candidat        ↔ Competence (via CandidatCompetence avec validation)
+Recruteur       ↔ Competence (via RecruteurCompetence)
+Entretien       ↔ Recruteur (via EntretienRecruteur)
+
+================================================================================
+✅ RÉPONSES AUX BESOINS CLIENT
+================================================================================
+
+✓ Numéro unique de poste                    → Poste.numero (UNIQUE)
+✓ Compétences avec priorité et niveau       → PosteCompetence
+✓ Grille salariale                          → Poste.salaire_min/max
+✓ Service demandeur                         → Poste.service_id
+✓ Infos candidat (nom, tel, diplôme...)     → Candidat
+✓ Candidatures anciennes (< 12 mois)       → Candidat.date_candidature
+✓ Entretiens multi-étapes                   → Entretien.etape
+✓ Plusieurs entretiens par étape            → Plusieurs lignes Entretien
+✓ Plusieurs recruteurs par entretien        → EntretienRecruteur
+✓ Avis unique par entretien                 → Entretien.avis
+✓ Validation des compétences                → CandidatCompetence.est_validee
+✓ Statut de la candidature                  → Candidature.statut
+✓ Classement des candidats                  → Candidature.classement
+✓ Suivi ouvert/fermé/pourvu                 → Poste.est_ouvert/est_pourvu
+✓ Statistiques de recrutement               → Requêtes d'agrégation
+
+================================================================================
+💡 EXEMPLES DE REQUÊTES MÉTIER
+================================================================================
+
+1. Postes ouverts avec leurs compétences requises
+2. Candidats ayant les compétences indispensables (priorité=1)
+3. Historique des entretiens d'un candidat
+4. Candidats à recruter (statut='recruter') avec classement
+5. Durée moyenne de recrutement (date_publication → date recrutement)
+6. Postes difficiles à pourvoir (peu de candidats, long délai)
+7. Recruteurs et leur nombre d'entretiens menés
+8. Compétences les plus demandées
+9. Taux de validation des compétences par compétence
+10. Candidatures par étape (combien en étape 1, 2, 3)
+
+================================================================================
+📁 FICHIERS
+================================================================================
+
+• modele_minimaliste.sql  : Schéma complet + données exemple
+• saphir_minimal.db       : Base de données SQLite
+
+================================================================================
+🚀 UTILISATION
+================================================================================
+
+1. Créer/recréer la base :
+   $ rm -f saphir_minimal.db
+   $ sqlite3 saphir_minimal.db < modele_minimaliste.sql
+
+2. Voir les tables :
+   $ sqlite3 saphir_minimal.db ".tables"
+
+3. Voir le schéma :
+   $ sqlite3 saphir_minimal.db ".schema"
+
+4. Requête exemple :
+   $ sqlite3 saphir_minimal.db -header -column \
+     "SELECT C.nom, P.intitule, Cd.statut 
+      FROM Candidature Cd 
+      JOIN Candidat C ON Cd.candidat_id = C.id 
+      JOIN Poste P ON Cd.poste_id = P.id;"
+
+5. Dans VS Code :
+   • Cmd+Shift+P → "SQLite: Open Database"
+   • Sélectionner : saphir_minimal.db
+
+================================================================================
+📐 DIFFÉRENCE AVEC LE MODÈLE COMPLET
+================================================================================
+
+MODÈLE COMPLET (13 tables)   vs   MODÈLE MINIMALISTE (11 tables)
+--------------------------------   -----------------------------------
+TypePoste (grille salariale)       ✗ Supprimé (salaires dans Poste)
+Offre (historique offres)          ✗ Supprimé (non essentiel)
+Employe + EmployeCompetence        → Renommé Recruteur
+Total: 13 tables                   Total: 11 tables
+
+Gain : -15% de tables, même fonctionnalité essentielle ✅
+
+================================================================================

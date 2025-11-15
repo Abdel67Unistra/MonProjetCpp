@@ -1,0 +1,58 @@
+{
+  "width": 575,
+  "height": 567,
+  "cx": [
+    [ "AYANT_DROIT", 204 ],
+    [ "DF0", 368 ],
+    [ "EMPLOYE", 65 ],
+    [ "EMPLOYER", 204 ],
+    [ "DEPARTEMENT", 368 ],
+    [ "DIRIGER", 204 ],
+    [ "TRAVAILLER", 368 ],
+    [ "PROJET", 506 ],
+    [ "REQUERIR", 65 ],
+    [ "PIECE", 368 ],
+    [ "COMPOSER", 506 ],
+    [ "FOURNIR", 204 ],
+    [ "SOCIETE", 368 ],
+    [ "CONTROLER", 368 ]
+  ],
+  "cy": [
+    [ "AYANT_DROIT", 47 ],
+    [ "DF0", 47 ],
+    [ "EMPLOYE", 147 ],
+    [ "EMPLOYER", 147 ],
+    [ "DEPARTEMENT", 147 ],
+    [ "DIRIGER", 247 ],
+    [ "TRAVAILLER", 247 ],
+    [ "PROJET", 247 ],
+    [ "REQUERIR", 338 ],
+    [ "PIECE", 338 ],
+    [ "COMPOSER", 338 ],
+    [ "FOURNIR", 438 ],
+    [ "SOCIETE", 438 ],
+    [ "CONTROLER", 529 ]
+  ],
+  "shift": [
+    [ "DF0,AYANT_DROIT,0", 0 ],
+    [ "DF0,EMPLOYE,0", 0 ],
+    [ "EMPLOYER,EMPLOYE,0", 0 ],
+    [ "EMPLOYER,DEPARTEMENT,0", 0 ],
+    [ "DIRIGER,EMPLOYE,0", 0 ],
+    [ "DIRIGER,PROJET,0", 0 ],
+    [ "TRAVAILLER,EMPLOYE,0", 0 ],
+    [ "TRAVAILLER,PROJET,0", 0 ],
+    [ "REQUERIR,PROJET,0", 0 ],
+    [ "REQUERIR,PIECE,0", 0 ],
+    [ "COMPOSER,PIECE,-1_0", 0 ],
+    [ "COMPOSER,PIECE,1_0", 0 ],
+    [ "FOURNIR,PROJET,0", 0 ],
+    [ "FOURNIR,PIECE,0", 0 ],
+    [ "FOURNIR,SOCIETE,0", 0 ],
+    [ "CONTROLER,SOCIETE,-1_0", 0 ],
+    [ "CONTROLER,SOCIETE,1_0", 0 ]
+  ],
+  "ratio": [
+    [ "CONTROLER,SOCIETE,-1_0", 1.0 ]
+  ]
+}

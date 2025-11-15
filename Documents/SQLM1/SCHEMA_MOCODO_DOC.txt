@@ -1,0 +1,161 @@
+================================================================================
+MODÈLE CONCEPTUEL DE DONNÉES - MOCODO
+Gestion Employés, Projets, Pièces et Sociétés
+================================================================================
+
+📋 ENTITÉS (7)
+================================================================================
+
+1. EMPLOYÉ
+   - matricule (clé primaire)
+   - nom employé
+
+2. AYANT-DROIT
+   - nom ayant-droit (clé primaire composée avec EMPLOYÉ)
+   - lien
+
+3. DÉPARTEMENT
+   - num. département (clé primaire)
+   - nom département
+
+4. PROJET
+   - num. projet (clé primaire)
+   - nom projet
+
+5. PIÈCE
+   - réf. pièce (clé primaire)
+   - libellé pièce
+
+6. SOCIÉTÉ
+   - num. société (clé primaire)
+   - raison sociale
+
+================================================================================
+🔗 ASSOCIATIONS (9)
+================================================================================
+
+1. DF (AYANT-DROIT - EMPLOYÉ)
+   - Cardinalités : _11 (AYANT-DROIT) - 0N (EMPLOYÉ)
+   - Un ayant-droit est lié à exactement 1 employé
+   - Un employé peut avoir 0 à N ayants-droit
+
+2. EMPLOYER (EMPLOYÉ - DÉPARTEMENT)
+   - Cardinalités : 11 (EMPLOYÉ) - 1N (DÉPARTEMENT)
+   - Un employé travaille dans exactement 1 département
+   - Un département emploie au moins 1 employé
+
+3. DIRIGER (EMPLOYÉ - PROJET)
+   - Cardinalités : 0N [responsable] (EMPLOYÉ) - 01 (PROJET)
+   - Un employé peut diriger 0 à N projets
+   - Un projet peut avoir 0 ou 1 responsable
+   - Rôle : responsable
+
+4. TRAVAILLER (EMPLOYÉ - PROJET)
+   - Cardinalités : 0N (EMPLOYÉ) - 1N (PROJET)
+   - Un employé peut travailler sur 0 à N projets
+   - Un projet a au moins 1 employé qui y travaille
+
+5. REQUÉRIR (PROJET - PIÈCE)
+   - Cardinalités : 1N (PROJET) - 0N (PIÈCE)
+   - Un projet requiert au moins 1 pièce
+   - Une pièce peut être requise par 0 à N projets
+   - Attribut : qté requise
+
+6. COMPOSER (PIÈCE - PIÈCE) [Association réflexive]
+   - Cardinalités : 0N [composée] - 0N [composante]
+   - Une pièce peut être composée de 0 à N pièces composantes
+   - Une pièce peut composer 0 à N pièces
+   - Rôles : composée / composante
+   - Attribut : quantité
+
+7. FOURNIR (PROJET - PIÈCE - SOCIÉTÉ) [Association ternaire]
+   - Cardinalités : 1N (PROJET) - 1N (PIÈCE) - 1N (SOCIÉTÉ)
+   - Un projet, une pièce et une société participent à la fourniture
+   - Attribut : qté fournie
+
+8. CONTRÔLER (SOCIÉTÉ - SOCIÉTÉ) [Association réflexive]
+   - Cardinalités : 0N< [mère] - 01 [filiale]
+   - Une société mère peut contrôler 0 à N filiales
+   - Une société filiale peut être contrôlée par 0 ou 1 société mère
+   - Rôles : mère / filiale
+
+================================================================================
+📊 PARTICULARITÉS DU MODÈLE
+================================================================================
+
+✅ ASSOCIATIONS RÉFLEXIVES (2) :
+   • COMPOSER : Pièce → Pièce (nomenclature de pièces)
+   • CONTRÔLER : Société → Société (hiérarchie de sociétés)
+
+✅ ASSOCIATION TERNAIRE (1) :
+   • FOURNIR : Relie PROJET, PIÈCE et SOCIÉTÉ
+   • Permet de gérer quelle société fournit quelle pièce pour quel projet
+
+✅ DÉPENDANCE IDENTIFIANTE (1) :
+   • DF (_11) : AYANT-DROIT dépend de EMPLOYÉ
+   • L'ayant-droit n'existe pas sans employé
+
+✅ CARDINALITÉS SPÉCIALES :
+   • 0N< : Dans CONTRÔLER, empêche les cycles (société mère < société filiale)
+   • _11 : Dépendance identifiante (souligné)
+
+================================================================================
+🎯 RÈGLES DE GESTION DÉDUITES
+================================================================================
+
+1. Un employé doit obligatoirement appartenir à un département
+2. Un département doit avoir au moins un employé
+3. Un projet doit avoir au moins un employé qui y travaille
+4. Un projet doit requérir au moins une pièce
+5. Un projet peut avoir au plus un responsable (employé)
+6. Une société filiale peut être contrôlée par au plus une société mère
+7. Les ayants-droit sont identifiés par leur nom + l'employé associé
+8. Une pièce peut être composée d'autres pièces (nomenclature)
+9. La fourniture de pièces implique toujours un projet, une pièce et une société
+
+================================================================================
+💻 UTILISATION AVEC MOCODO
+================================================================================
+
+1. Installer Mocodo (si pas déjà fait) :
+   pip install mocodo
+
+2. Générer le diagramme :
+   mocodo schema_mocodo.mcd
+
+3. Fichiers générés :
+   - schema_mocodo.svg  : Diagramme visuel
+   - schema_mocodo.png  : Image PNG
+   - schema_mocodo_geo.json : Coordonnées des éléments
+
+4. Options utiles :
+   mocodo --colors sea schema_mocodo.mcd
+   mocodo --output_format svg schema_mocodo.mcd
+
+================================================================================
+📁 FICHIERS CRÉÉS
+================================================================================
+
+• schema_mocodo.mcd      : Code Mocodo version 1
+• schema_mocodo_v2.mcd   : Code Mocodo version 2 (agencement différent)
+• SCHEMA_MOCODO_DOC.txt  : Cette documentation
+
+================================================================================
+🔄 CONVERSION EN MODÈLE RELATIONNEL
+================================================================================
+
+Tables résultantes (exemple) :
+
+EMPLOYÉ(matricule, nom_employé, #num_département)
+AYANT_DROIT(#matricule, nom_ayant_droit, lien)
+DÉPARTEMENT(num_département, nom_département)
+PROJET(num_projet, nom_projet, #matricule_responsable)
+PIÈCE(réf_pièce, libellé_pièce)
+SOCIÉTÉ(num_société, raison_sociale, #num_société_mère)
+
+TRAVAILLER(#matricule, #num_projet)
+REQUÉRIR(#num_projet, #réf_pièce, qté_requise)
+COMPOSER(#réf_pièce_composée, #réf_pièce_composante, quantité)
+FOURNIR(#num_projet, #réf_pièce, #num_société, qté_fournie)
+
+================================================================================

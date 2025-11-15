@@ -1,0 +1,138 @@
+================================================================================
+GUIDE RAPIDE - VISUALISER LES SCHÉMAS ET JOINTURES
+Base de données SAPHIR
+================================================================================
+
+📌 COMMANDES ESSENTIELLES
+================================================================================
+
+1️⃣ AFFICHER TOUTES LES TABLES
+   sqlite3 saphir_recrutement.db ".tables"
+
+2️⃣ AFFICHER LE SCHÉMA COMPLET
+   sqlite3 saphir_recrutement.db ".schema"
+
+3️⃣ AFFICHER LE SCHÉMA D'UNE TABLE
+   sqlite3 saphir_recrutement.db ".schema Poste"
+
+4️⃣ VOIR LES CLÉS ÉTRANGÈRES D'UNE TABLE
+   sqlite3 saphir_recrutement.db "PRAGMA foreign_key_list(Poste);"
+
+5️⃣ VOIR LES COLONNES D'UNE TABLE (avec types et clés)
+   sqlite3 saphir_recrutement.db "PRAGMA table_info(Candidature);"
+
+6️⃣ VOIR TOUTES LES RELATIONS ENTRE TABLES
+   sqlite3 saphir_recrutement.db -header -column \
+   "SELECT m.name AS 'Table', p.'table' AS 'Référence', 
+    p.'from' AS 'Colonne', p.'to' AS 'Vers' 
+    FROM sqlite_master m 
+    JOIN pragma_foreign_key_list(m.name) p 
+    WHERE m.type = 'table' AND m.name NOT LIKE 'sqlite_%' 
+    ORDER BY m.name;"
+
+================================================================================
+🔗 CARTE DES RELATIONS (16 RELATIONS)
+================================================================================
+
+Table Source         → Table Référencée    Via Colonne
+-------------------    ------------------   ---------------------
+CandidatCompetence   → Candidat            candidat_id
+CandidatCompetence   → Competence          competence_id
+Candidature          → Candidat            candidat_id
+Candidature          → Poste               poste_id
+Employe              → Service             service_id
+EmployeCompetence    → Employe             employe_id
+EmployeCompetence    → Competence          competence_id
+Entretien            → Candidature         candidature_id
+EntretienRecruteur   → Entretien           entretien_id
+EntretienRecruteur   → Employe             employe_id
+Offre                → Candidature         candidature_id
+Poste                → Service             service_id
+Poste                → TypePoste           type_poste_id
+Poste                → Candidat            candidat_recrute_id
+PosteCompetence      → Poste               poste_id
+PosteCompetence      → Competence          competence_id
+
+================================================================================
+📊 LES 13 TABLES DE LA BASE
+================================================================================
+
+TABLES DE RÉFÉRENCE (3)
+  ├── Service           : Services de l'entreprise
+  ├── Competence        : Compétences (ex: Python, Anglais...)
+  └── TypePoste         : Types de poste avec grilles salariales
+
+TABLES PRINCIPALES (3)
+  ├── Poste             : Postes à pourvoir
+  ├── Candidat          : Candidats
+  └── Employe           : Employés/Recruteurs
+
+TABLES DE LIAISON N-N (3)
+  ├── PosteCompetence   : Compétences requises par poste
+  ├── CandidatCompetence: Compétences des candidats
+  └── EmployeCompetence : Compétences que les employés peuvent juger
+
+TABLES DE PROCESSUS (4)
+  ├── Candidature       : Suivi des candidatures
+  ├── Entretien         : Entretiens de recrutement
+  ├── EntretienRecruteur: Recruteurs participant aux entretiens
+  └── Offre             : Offres faites aux candidats
+
+================================================================================
+🎯 EXEMPLES DE JOINTURES
+================================================================================
+
+1. POSTE + SERVICE
+   SELECT P.intitule, S.nom_service 
+   FROM Poste P 
+   JOIN Service S ON P.service_id = S.id;
+
+2. POSTE + COMPÉTENCES REQUISES
+   SELECT P.intitule, C.nom_competence, PC.priorite 
+   FROM Poste P 
+   JOIN PosteCompetence PC ON P.id = PC.poste_id 
+   JOIN Competence C ON PC.competence_id = C.id;
+
+3. CANDIDAT + SES COMPÉTENCES
+   SELECT Ca.nom, Co.nom_competence, CC.niveau 
+   FROM Candidat Ca 
+   JOIN CandidatCompetence CC ON Ca.id = CC.candidat_id 
+   JOIN Competence Co ON CC.competence_id = Co.id;
+
+4. CANDIDATURE COMPLÈTE (Candidat + Poste + Service)
+   SELECT Ca.nom, P.intitule, S.nom_service, Cd.statut 
+   FROM Candidature Cd 
+   JOIN Candidat Ca ON Cd.candidat_id = Ca.id 
+   JOIN Poste P ON Cd.poste_id = P.id 
+   JOIN Service S ON P.service_id = S.id;
+
+5. ENTRETIEN AVEC RECRUTEURS
+   SELECT E.date_entretien, Ca.nom, Em.nom AS recruteur 
+   FROM Entretien E 
+   JOIN Candidature Cd ON E.candidature_id = Cd.id 
+   JOIN Candidat Ca ON Cd.candidat_id = Ca.id 
+   JOIN EntretienRecruteur ER ON E.id = ER.entretien_id 
+   JOIN Employe Em ON ER.employe_id = Em.id;
+
+================================================================================
+🔍 DANS VS CODE
+================================================================================
+
+1. Ouvrir la palette de commandes : Cmd+Shift+P
+2. Taper : "SQLite: Open Database"
+3. Sélectionner : saphir_recrutement.db
+4. Dans SQLITE EXPLORER :
+   • Cliquer sur une table pour voir sa structure
+   • Clic droit → "Show Table" pour voir les données
+   • Les clés étrangères sont marquées avec 🔗
+
+================================================================================
+📁 FICHIERS UTILES
+================================================================================
+
+• visualisation_schemas.sql  : Toutes les commandes + diagramme ASCII
+• requetes_analyse.sql       : 10 requêtes d'analyse pré-faites
+• tp_special.sql             : Schéma complet de la base
+• DOCUMENTATION.txt          : Documentation complète
+
+================================================================================

@@ -1,0 +1,202 @@
+================================================================================
+TD N°7 - MODÉLISATION BASE DE DONNÉES
+Système de Gestion des Recrutements - Société SAPHIR
+================================================================================
+
+📋 STRUCTURE DE LA BASE DE DONNÉES
+================================================================================
+
+La base de données comprend 13 tables organisées en 4 catégories :
+
+1️⃣ TABLES DE RÉFÉRENCE (Nomenclatures)
+   ├── Service : Services de l'entreprise
+   ├── Competence : Compétences générales
+   └── TypePoste : Types de poste avec grilles salariales
+
+2️⃣ TABLES PRINCIPALES
+   ├── Poste : Postes à pourvoir
+   ├── Candidat : Candidats au recrutement
+   └── Employe : Employés/Recruteurs
+
+3️⃣ TABLES DE LIAISON (Relations N-N)
+   ├── PosteCompetence : Compétences requises pour chaque poste
+   ├── CandidatCompetence : Compétences des candidats
+   └── EmployeCompetence : Compétences que les employés peuvent juger
+
+4️⃣ TABLES DE PROCESSUS
+   ├── Candidature : Suivi des candidatures
+   ├── Entretien : Entretiens de recrutement
+   ├── EntretienRecruteur : Recruteurs participant aux entretiens
+   └── Offre : Offres faites aux candidats
+
+================================================================================
+🔑 CLÉS ET RELATIONS
+================================================================================
+
+Relations principales :
+• Poste → Service (1-N)
+• Poste → TypePoste (1-N)
+• Poste → Candidat recruté (1-1, optionnel)
+• Candidature → Poste (N-1)
+• Candidature → Candidat (N-1)
+• Entretien → Candidature (N-1)
+• Offre → Candidature (N-1)
+
+Relations N-N :
+• Poste ↔ Competence (via PosteCompetence)
+• Candidat ↔ Competence (via CandidatCompetence)
+• Employe ↔ Competence (via EmployeCompetence)
+• Entretien ↔ Employe (via EntretienRecruteur)
+
+================================================================================
+📊 DÉTAIL DES TABLES
+================================================================================
+
+TABLE: Poste
+------------
+Description: Représente un poste à pourvoir
+Colonnes clés:
+  • numero_poste (UNIQUE) : Identifiant métier
+  • est_ouvert : Statut du poste (1=ouvert, 0=fermé)
+  • est_pourvu : Si le poste a été pourvu
+  • etape_en_cours : Numéro de l'étape actuelle
+  • candidat_recrute_id : Candidat recruté (NULL si non pourvu)
+
+TABLE: Candidat
+---------------
+Description: Informations sur les candidats
+Colonnes clés:
+  • nom, prenom, date_naissance
+  • telephone (obligatoire pour contact)
+  • dernier_diplome
+  • date_candidature : Date de première candidature
+
+TABLE: Candidature
+------------------
+Description: Suivi d'une candidature (candidat + poste)
+Colonnes clés:
+  • etape_atteinte : Dernière étape atteinte
+  • statut : "recruter", "ne pas recruter", "liste d'attente", 
+             "poursuivre", "re-convoquer"
+  • classement : Rang si statut = "recruter"
+  • est_clos : Candidature terminée ou non
+
+TABLE: Entretien
+----------------
+Description: Un entretien de recrutement
+Colonnes clés:
+  • etape : Numéro de l'étape (1, 2, 3...)
+  • date_entretien : Date et heure du RDV
+  • duree_minutes : Durée en minutes
+  • avis : Avis émis (unique par entretien)
+  • justificatif : Texte libre expliquant l'avis
+
+TABLE: PosteCompetence
+----------------------
+Description: Compétences requises pour un poste
+Colonnes clés:
+  • priorite : 1=indispensable, 2+=secondaire
+  • niveau_minimum : Niveau minimum requis
+
+TABLE: CandidatCompetence
+-------------------------
+Description: Compétences d'un candidat
+Colonnes clés:
+  • niveau : Niveau déclaré par le candidat
+  • est_validee : NULL (non évaluée), 1 (validée), 0 (invalidée)
+
+================================================================================
+🎯 RÉPONSES AUX BESOINS CLIENTS
+================================================================================
+
+✓ Gestion des postes
+  → Numéro unique, descriptif, compétences requises avec priorité
+  → Suivi du statut (ouvert/fermé/pourvu)
+  → Lien avec service demandeur et grille salariale
+
+✓ Gestion des compétences
+  → Compétences avec priorité (1=indispensable, 2+=secondaire)
+  → Niveau minimum pour chaque compétence
+  → Validation des compétences lors des entretiens
+
+✓ Gestion des candidats
+  → Informations complètes (nom, prénom, contact, diplôme)
+  → Candidatures spontanées ou en réponse à offre
+  → Réutilisation des candidatures anciennes (< 12 mois)
+
+✓ Gestion des entretiens
+  → Plusieurs entretiens par étape possibles
+  → Plusieurs recruteurs par entretien
+  → Un seul avis par entretien (consensus)
+  → Planification (date, heure, durée)
+
+✓ Processus de recrutement
+  → Gestion par étapes (1, 2, 3...)
+  → Statuts : recruter, ne pas recruter, liste d'attente, 
+              poursuivre, re-convoquer
+  → Classement des candidats retenus
+  → Historique des offres et réponses
+
+✓ Statistiques
+  → Nombre de candidatures par poste
+  → Durée moyenne de recrutement
+  → Postes difficiles à pourvoir
+  → Performance des recruteurs
+
+================================================================================
+🔍 EXEMPLES DE REQUÊTES MÉTIER
+================================================================================
+
+1. Trouver les candidats ayant les compétences requises pour un poste
+2. Lister les entretiens programmés avec leurs recruteurs
+3. Obtenir le statut de toutes les candidatures en cours
+4. Calculer la durée moyenne de recrutement
+5. Identifier les postes avec peu de candidats qualifiés
+6. Voir l'historique des entretiens d'un candidat
+7. Vérifier l'adéquation candidat/poste sur les compétences
+8. Lister les candidats classés pour un poste
+9. Statistiques par service (facilité/difficulté de recrutement)
+10. Suivi des offres (acceptées/refusées/en attente)
+
+Toutes ces requêtes sont disponibles dans le fichier: requetes_analyse.sql
+
+================================================================================
+📁 FICHIERS DU PROJET
+================================================================================
+
+1. tp_special.sql         → Schéma complet de la base de données
+2. donnees_exemple.sql    → Données d'exemple pour tests
+3. requetes_analyse.sql   → Requêtes d'analyse et statistiques
+4. DOCUMENTATION.txt      → Ce fichier
+
+================================================================================
+🚀 UTILISATION
+================================================================================
+
+1. Créer la base de données :
+   $ sqlite3 saphir_recrutement.db < tp_special.sql
+
+2. Insérer les données d'exemple :
+   $ sqlite3 saphir_recrutement.db < donnees_exemple.sql
+
+3. Exécuter les requêtes d'analyse :
+   $ sqlite3 saphir_recrutement.db < requetes_analyse.sql
+
+4. Ouvrir dans VS Code :
+   • Cmd+Shift+P → "SQLite: Open Database"
+   • Sélectionner : saphir_recrutement.db
+
+================================================================================
+✅ POINTS FORTS DE LA MODÉLISATION
+================================================================================
+
+• Respect de la 3ème forme normale (3FN)
+• Intégrité référentielle avec clés étrangères
+• Pas de redondance des données
+• Flexibilité pour l'évolution du système
+• Index pour optimisation des requêtes fréquentes
+• Contraintes de validation (CHECK)
+• Support des cas métier complexes
+• Traçabilité complète du processus de recrutement
+
+================================================================================

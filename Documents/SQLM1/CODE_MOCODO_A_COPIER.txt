@@ -1,0 +1,89 @@
+================================================================================
+CODE MOCODO À COPIER-COLLER
+Pour le générateur en ligne : https://mocodo.net/
+================================================================================
+
+📋 COPIER CE CODE CI-DESSOUS :
+================================================================================
+
+:
+AYANT-DROIT: nom ayant-droit, lien
+DF, _11 AYANT-DROIT, 0N EMPLOYÉ
+
+EMPLOYÉ: matricule, nom employé
+EMPLOYER, 11 EMPLOYÉ, 1N DÉPARTEMENT
+DÉPARTEMENT: num. département, nom département
+
+:
+DIRIGER, 0N [responsable] EMPLOYÉ, 01 PROJET
+TRAVAILLER, 0N EMPLOYÉ, 1N PROJET
+PROJET: num. projet, nom projet
+
+REQUÉRIR, 1N PROJET, 0N PIÈCE: qté requise
+:
+PIÈCE: réf. pièce, libellé pièce
+COMPOSER, 0N [composée] PIÈCE, 0N [composante] PIÈCE: quantité
+
+FOURNIR, 1N PROJET, 1N PIÈCE, 1N SOCIÉTÉ: qté fournie
+SOCIÉTÉ: num. société, raison sociale
+
+:
+CONTRÔLER, 0N< [mère] SOCIÉTÉ, 01 [filiale] SOCIÉTÉ
+
+================================================================================
+
+🌐 INSTRUCTIONS :
+================================================================================
+
+1. Allez sur : https://mocodo.net/
+
+2. Collez le code ci-dessus dans la zone de texte
+
+3. Cliquez sur "Créer" ou "Générer"
+
+4. Le diagramme s'affichera automatiquement !
+
+5. Options disponibles :
+   • Changer les couleurs (menu déroulant)
+   • Télécharger en SVG ou PNG
+   • Modifier la disposition
+   • Exporter le modèle relationnel
+
+================================================================================
+
+📌 VERSION ALTERNATIVE (AGENCEMENT DIFFÉRENT) :
+================================================================================
+
+AYANT-DROIT: nom ayant-droit, lien
+DF, _11 AYANT-DROIT, 0N EMPLOYÉ
+EMPLOYÉ: matricule, nom employé
+EMPLOYER, 11 EMPLOYÉ, 1N DÉPARTEMENT
+
+DIRIGER, 0N [responsable] EMPLOYÉ, 01 PROJET
+TRAVAILLER, 0N EMPLOYÉ, 1N PROJET
+PROJET: num. projet, nom projet
+REQUÉRIR, 1N PROJET, 0N PIÈCE: qté requise
+
+DÉPARTEMENT: num. département, nom département
+:
+PIÈCE: réf. pièce, libellé pièce
+COMPOSER, 0N [composée] PIÈCE, 0N [composante] PIÈCE: quantité
+
+SOCIÉTÉ: num. société, raison sociale
+CONTRÔLER, 0N< [mère] SOCIÉTÉ, 01 [filiale] SOCIÉTÉ
+:
+FOURNIR, 1N PROJET, 1N PIÈCE, 1N SOCIÉTÉ: qté fournie
+
+================================================================================
+
+✅ AVANTAGES DU GÉNÉRATEUR EN LIGNE :
+================================================================================
+
+• Aucune installation requise
+• Interface graphique interactive
+• Export immédiat en SVG/PNG
+• Génération automatique du modèle relationnel
+• Différents thèmes de couleurs
+• Sauvegarde et partage faciles
+
+================================================================================

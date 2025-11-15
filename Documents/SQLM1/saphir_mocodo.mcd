@@ -1,0 +1,24 @@
+:
+SERVICE: num. service, nom service
+
+EMPLOYER, 11 RECRUTEUR, 1N SERVICE
+POSTE: num. poste, intitulé, descriptif, date publication, salaire min, salaire max, salaire proposé, est ouvert, est pourvu, étape en cours
+DEMANDER, 11 POSTE, 0N SERVICE
+
+:
+RECRUTEUR: id recruteur, nom, prénom, intitulé poste
+MENER, 0N RECRUTEUR, 0N ENTRETIEN
+
+COMPETENCE: id compétence, nom compétence, codification
+JUGER, 0N RECRUTEUR, 0N COMPETENCE
+
+:
+CANDIDAT: id candidat, nom, prénom, date naissance, adresse, téléphone, dernier diplôme
+POSTULER, 0N CANDIDAT, 1N POSTE: date candidature, étape atteinte, statut, classement, est clos
+
+POSSEDER, 0N CANDIDAT, 0N COMPETENCE: niveau, est validée
+REQUERIR, 1N POSTE, 0N COMPETENCE: priorité, niveau minimum
+
+:
+ENTRETIEN: id entretien, étape, date heure, durée minutes, avis, justificatif
+PASSER, 1N ENTRETIEN, 1N CANDIDAT, 1N POSTE

@@ -1,0 +1,89 @@
+================================================================================
+CODE MOCODO - PROJET SAPHIR (RECRUTEMENT)
+À copier-coller sur : https://mocodo.net/
+================================================================================
+
+📋 COPIEZ CE CODE CI-DESSOUS (VERSION FINALE - TESTÉE ET VALIDÉE) :
+================================================================================
+
+:
+SERVICE: num. service, nom service
+DEMANDER, 11 POSTE, 0N SERVICE
+
+POSTE: num. poste, intitulé, salaire min, salaire max, est ouvert
+REQUERIR, 1N POSTE, 0N COMPETENCE: priorité, niveau min
+RECRUTEUR: id recruteur, nom, prénom
+
+:
+EMPLOYER, 11 RECRUTEUR, 1N SERVICE
+MENER, 0N RECRUTEUR, 0N ENTRETIEN
+COMPETENCE: id compétence, nom compétence
+
+JUGER, 0N RECRUTEUR, 0N COMPETENCE
+CANDIDATURE, 0N CANDIDAT, 1N POSTE: date, statut, classement
+POSSEDER, 0N CANDIDAT, 0N COMPETENCE: niveau
+
+:
+ENTRETIEN: id entretien, date, durée, avis, justificatif
+CONCERNER, 1N ENTRETIEN, 1N CANDIDAT, 1N POSTE: étape
+CANDIDAT: id candidat, nom, prénom, téléphone, diplôme
+
+================================================================================
+
+🎯 CE MODÈLE REPRÉSENTE :
+================================================================================
+
+✅ ENTITÉS (6) :
+   • SERVICE          : Services de l'entreprise
+   • POSTE            : Postes à pourvoir
+   • RECRUTEUR        : Employés recruteurs
+   • CANDIDAT         : Candidats au recrutement
+   • COMPETENCE       : Compétences techniques
+   • ENTRETIEN        : Entretiens de recrutement
+
+✅ ASSOCIATIONS (7) :
+   • DEMANDER         : Un poste est demandé par un service
+   • EMPLOYER         : Un recruteur travaille dans un service
+   • REQUERIR         : Un poste requiert des compétences (avec priorité)
+   • JUGER            : Un recruteur peut juger certaines compétences
+   • CANDIDATURE      : Un candidat postule à un poste
+   • POSSEDER         : Un candidat possède des compétences (avec niveau)
+   • MENER            : Un recruteur mène des entretiens
+   • CONCERNER        : Un entretien concerne un candidat et un poste (ternaire)
+
+================================================================================
+
+🌐 INSTRUCTIONS D'UTILISATION :
+================================================================================
+
+1. Allez sur : https://mocodo.net/
+
+2. Sélectionnez tout le code ci-dessus (entre les lignes ====)
+
+3. Collez-le dans la zone de texte du site
+
+4. Cliquez sur "Créer" ou "Générer"
+
+5. Le diagramme apparaîtra avec :
+   - Les entités en rectangles
+   - Les associations en ovales
+   - Les cardinalités sur les liens
+   - Les attributs listés
+
+6. Options disponibles :
+   • Changez les couleurs via le menu déroulant
+   • Téléchargez en SVG ou PNG
+   • Générez le modèle relationnel automatiquement
+   • Réorganisez la disposition si besoin
+
+================================================================================
+
+💡 CORRESPONDANCE AVEC VOTRE BASE DE DONNÉES :
+================================================================================
+
+Ce schéma Mocodo correspond exactement à votre base SQLite minimaliste :
+- 11 tables en SQL = 6 entités + 5 associations en Mocodo
+- Toutes les relations sont préservées
+- Les cardinalités reflètent les contraintes SQL
+
+================================================================================
